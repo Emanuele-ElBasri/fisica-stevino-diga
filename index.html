@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Diga - Legge di Stevino</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(101, 67, 33, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(101, 67, 33, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(139, 90, 43, 0.05) 0%, transparent 60%),
+                linear-gradient(135deg, #f4e4c1 0%, #e8d4b0 25%, #d9bc8c 50%, #e8d4b0 75%, #f4e4c1 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(101, 67, 33, 0.03) 1px, rgba(101, 67, 33, 0.03) 2px),
+                repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(101, 67, 33, 0.02) 1px, rgba(101, 67, 33, 0.02) 2px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(ellipse at 10% 15%, rgba(139, 90, 43, 0.08) 0%, transparent 30%),
+                radial-gradient(ellipse at 90% 85%, rgba(160, 120, 70, 0.06) 0%, transparent 25%),
+                radial-gradient(ellipse at 30% 70%, rgba(139, 90, 43, 0.05) 0%, transparent 20%),
+                radial-gradient(ellipse at 70% 30%, rgba(160, 120, 70, 0.07) 0%, transparent 25%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gear {
+            position: fixed;
+            color: rgba(139, 90, 43, 0.15);
+            font-size: 120px;
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .gear1 { top: 5%; left: 3%; animation-duration: 25s; }
+        .gear2 { top: 60%; right: 5%; font-size: 150px; animation-duration: 30s; animation-direction: reverse; }
+        .gear3 { bottom: 10%; left: 8%; font-size: 90px; animation-duration: 20s; animation-direction: reverse; }
+        .gear4 { top: 30%; right: 15%; font-size: 70px; animation-duration: 18s; }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            background: linear-gradient(135deg, rgba(232, 212, 176, 0.95) 0%, rgba(217, 188, 140, 0.95) 100%);
+            border: 6px solid #8b5a2b;
+            box-shadow: 
+                0 0 0 2px #654321,
+                0 0 0 4px #8b5a2b,
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 0 100px rgba(139, 90, 43, 0.08);
+            padding: 50px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rivet {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #8b6914 0%, #5d4610 100%);
+            border-radius: 50%;
+            border: 2px solid #654321;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .rivet::before, .rivet::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 2px;
+            background: #654321;
+        }
+
+        .rivet::before { transform: translate(-50%, -50%); }
+        .rivet::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+        .rivet-tl { top: 25px; left: 25px; }
+        .rivet-tr { top: 25px; right: 25px; }
+        .rivet-bl { bottom: 25px; left: 25px; }
+        .rivet-br { bottom: 25px; right: 25px; }
+
+        .metal-strip {
+            position: absolute;
+            background: linear-gradient(90deg, #8b6914 0%, #b8860b 50%, #8b6914 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .metal-strip-top { top: 0; left: 0; right: 0; height: 6px; }
+        .metal-strip-bottom { bottom: 0; left: 0; right: 0; height: 6px; }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #8b5a2b;
+            box-shadow: 0 2px 0 rgba(139, 90, 43, 0.3);
+        }
+
+        h1 {
+            font-family: 'IM Fell English', serif;
+            font-size: 2.8em;
+            color: #4a3020;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(139, 90, 43, 0.2);
+            font-style: italic;
+            letter-spacing: 3px;
+        }
+
+        h1::before { content: '⚙ '; font-style: normal; color: #8b5a2b; }
+        h1::after { content: ' ⚙'; font-style: normal; color: #8b5a2b; }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #6d4a2a;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .mode-toggle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: linear-gradient(135deg, #8b6914 0%, #654321 100%);
+            border: 4px solid #654321;
+            border-radius: 50px;
+            padding: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .mode-option {
+            font-family: 'Special Elite', monospace;
+            padding: 12px 30px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            color: #f4e4c1;
+            font-size: 1em;
+            border: none;
+            background: transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mode-option.active {
+            background: linear-gradient(135deg, #f4e4c1 0%, #e8d4b0 100%);
+            color: #4a3020;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            font-weight: bold;
+        }
+
+        .mode-option:not(.active):hover {
+            color: #fff;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .canvas-container {
+            background: linear-gradient(135deg, rgba(255, 248, 230, 0.6) 0%, rgba(245, 235, 210, 0.6) 100%);
+            border: 4px solid #8b5a2b;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1), 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .canvas-title {
+            font-family: 'IM Fell English', serif;
+            color: #4a3020;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        canvas {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(180deg, rgba(255, 250, 240, 0.9) 0%, rgba(250, 240, 220, 0.9) 100%);
+            border: 2px solid #a0774a;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .controls {
+            background: linear-gradient(135deg, rgba(232, 212, 176, 0.8) 0%, rgba(217, 188, 140, 0.8) 100%);
+            border: 3px solid #8b5a2b;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-group {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 248, 230, 0.5);
+            border: 2px solid #a0774a;
+            border-radius: 6px;
+        }
+
+        h3 {
+            font-family: 'IM Fell English', serif;
+            color: #4a3020;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        input[type="number"] {
+            font-family: 'Courier Prime', monospace;
+            background: rgba(255, 248, 230, 0.9);
+            border: 3px solid #8b5a2b;
+            padding: 12px 15px;
+            font-size: 1.1em;
+            color: #4a3020;
+            border-radius: 6px;
+            width: 150px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #654321;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(212, 165, 32, 0.3);
+        }
+
+        label {
+            font-weight: bold;
+            color: #4a3020;
+            font-size: 1.1em;
+        }
+
+        .formula {
+            background: rgba(139, 90, 43, 0.15);
+            border: 2px solid #8b5a2b;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.1em;
+            color: #4a3020;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Special Elite', monospace;
+            background: linear-gradient(135deg, #b8860b 0%, #8b6914 100%);
+            color: #f4e4c1;
+            border: 3px solid #654321;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #d4a520 0%, #b8860b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #8b5a2b 0%, #654321 100%);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #a0774a 0%, #8b5a2b 100%);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+            font-size: 1.1em;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 3px solid #4caf50;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 3px solid #f44336;
+            color: #c62828;
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+                margin: 20px auto;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .gear {
+                font-size: 80px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: 100%;
+            }
+
+            .mode-option {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ingranaggi animati -->
+    <div class="gear gear1">⚙</div>
+    <div class="gear gear2">⚙</div>
+    <div class="gear gear3">⚙</div>
+    <div class="gear gear4">⚙</div>
+    
+    <div class="container">
+        <!-- Rivetti decorativi -->
+        <div class="rivet rivet-tl"></div>
+        <div class="rivet rivet-tr"></div>
+        <div class="rivet rivet-bl"></div>
+        <div class="rivet rivet-br"></div>
+        
+        <!-- Strisce metalliche -->
+        <div class="metal-strip metal-strip-top"></div>
+        <div class="metal-strip metal-strip-bottom"></div>
+        
+        <!-- Header -->
+        <header>
+            <h1>La Diga - Legge di Stevino</h1>
+            <div class="subtitle">I.C. "C.Puddu", Corso di Fisica - prof. El Basri</div>
+            <div class="subtitle">Calcolo della forza totale sulla parete</div>
+        </header>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle-container">
+            <span style="font-size: 1.5em;">🏗️</span>
+            <div class="mode-toggle">
+                <button class="mode-option active" id="maestroMode">Maestro</button>
+                <button class="mode-option" id="operaioMode">Operaio</button>
+                <button class="mode-option" id="apprendistaMode">Apprendista</button>
+            </div>
+            <span style="font-size: 1.5em;">💧</span>
+        </div>
+        
+        <!-- Canvas doppio -->
+        <div class="main-content">
+            <div class="canvas-container">
+                <div class="canvas-title">Sezione Laterale della Diga</div>
+                <canvas id="damCanvas"></canvas>
+            </div>
+            <div class="canvas-container">
+                <div class="canvas-title">Grafico Pressione-Profondità</div>
+                <canvas id="pressureCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Controlli -->
+        <div class="controls">
+            <!-- Modalità Apprendista -->
+            <div id="apprenticeQuestions" style="display: none;">
+                <div class="question-group">
+                    <h3>1. Calcola la pressione massima al fondo della diga:</h3>
+                    <div class="formula">P<sub>max</sub> = ρ × g × h</div>
+                    <div class="input-group">
+                        <label for="pMaxApprendista">P<sub>max</sub> (Pa):</label>
+                        <input type="number" id="pMaxApprendista" step="1" placeholder="Es: 98000">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3>2. Calcola l'area del triangolo delle pressioni:</h3>
+                    <div class="formula">Area = (P<sub>max</sub> × h) / 2</div>
+                    <div class="input-group">
+                        <label for="areaApprendista">Area (Pa·m):</label>
+                        <input type="number" id="areaApprendista" step="1" placeholder="Es: 490000">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3>3. Calcola la forza totale sulla diga:</h3>
+                    <div class="formula">F = Area × Larghezza</div>
+                    <div class="input-group">
+                        <label for="forceApprendista">Forza (N):</label>
+                        <input type="number" id="forceApprendista" step="1" placeholder="Es: 4900000">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modalità Operaio -->
+            <div id="workerQuestions" style="display: none;">
+                <div class="question-group">
+                    <h3>1. Calcola la pressione massima (P<sub>max</sub> = ρ × g × h):</h3>
+                    <div class="input-group">
+                        <label for="pMaxOperaio">P<sub>max</sub> (Pa):</label>
+                        <input type="number" id="pMaxOperaio" step="1" placeholder="Es: 98000">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3>2. Calcola l'area del triangolo (Area = P<sub>max</sub> × h / 2):</h3>
+                    <div class="input-group">
+                        <label for="areaOperaio">Area (Pa·m):</label>
+                        <input type="number" id="areaOperaio" step="1" placeholder="Es: 490000">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3>3. Calcola la forza totale (F = Area × Larghezza):</h3>
+                    <div class="input-group">
+                        <label for="forceOperaio">Forza (N):</label>
+                        <input type="number" id="forceOperaio" step="1" placeholder="Es: 4900000">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modalità Maestro -->
+            <div id="masterQuestions" style="display: none;">
+                <div class="question-group">
+                    <h3>Calcola la forza totale sulla diga:</h3>
+                    <div class="input-group">
+                        <label for="forceMaestro">Forza (N):</label>
+                        <input type="number" id="forceMaestro" step="1" placeholder="Es: 4900000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" id="verifyBtn">✓ Verifica Risposta</button>
+                <button class="btn btn-secondary" id="newExerciseBtn">↻ Nuovo Esercizio</button>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Modalità corrente
+        let currentMode = 'maestro';
+
+        // Configurazione esercizio corrente
+        let currentExercise = {
+            height: 0,          // altezza diga in m
+            width: 0,           // larghezza diga in m
+            density: 0,         // densità liquido in kg/m³
+            liquidName: '',
+            pMax: 0,            // pressione massima Pa
+            triangleArea: 0,    // area triangolo Pa·m
+            totalForce: 0       // forza totale N
+        };
+
+        // Risposte utente
+        let userAnswers = {
+            pMax: null,
+            area: null,
+            force: null
+        };
+
+        // Canvas
+        const damCanvas = document.getElementById('damCanvas');
+        const damCtx = damCanvas.getContext('2d');
+        const pressureCanvas = document.getElementById('pressureCanvas');
+        const pressureCtx = pressureCanvas.getContext('2d');
+
+        const g = 9.8; // m/s²
+
+        // Imposta dimensioni canvas
+        function resizeCanvas() {
+            damCanvas.width = damCanvas.offsetWidth;
+            damCanvas.height = damCanvas.offsetHeight;
+            pressureCanvas.width = pressureCanvas.offsetWidth;
+            pressureCanvas.height = pressureCanvas.offsetHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            drawDam();
+            drawPressureGraph();
+        });
+
+        // Genera nuovo esercizio
+        function generateExercise() {
+            // Liquidi disponibili
+            const liquids = [
+                { name: 'acqua', density: 1000 },
+                { name: 'acqua salata', density: 1030 },
+                { name: 'olio', density: 920 },
+                { name: 'glicerina', density: 1260 }
+            ];
+            
+            const liquid = liquids[Math.floor(Math.random() * liquids.length)];
+            
+            // Parametri casuali
+            const height = Math.floor(Math.random() * 8 + 3); // 3-10 m
+            const width = Math.floor(Math.random() * 8 + 5); // 5-12 m
+            
+            // Calcoli
+            const pMax = liquid.density * g * height;
+            const triangleArea = (pMax * height) / 2;
+            const totalForce = triangleArea * width;
+            
+            currentExercise = {
+                height: height,
+                width: width,
+                density: liquid.density,
+                liquidName: liquid.name,
+                pMax: Math.round(pMax),
+                triangleArea: Math.round(triangleArea),
+                totalForce: Math.round(totalForce)
+            };
+            
+            // Reset risposte
+            userAnswers = { pMax: null, area: null, force: null };
+            
+            // Reset input
+            document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
+            
+            // Nascondi messaggio
+            document.getElementById('message').style.display = 'none';
+            document.getElementById('message').className = 'message';
+            
+            drawDam();
+            drawPressureGraph();
+        }
+
+        // Disegna la diga (sezione laterale)
+        function drawDam() {
+            const w = damCanvas.width;
+            const h = damCanvas.height;
+            
+            damCtx.clearRect(0, 0, w, h);
+            
+            // Scala
+            const scale = Math.min((h - 100) / currentExercise.height, w * 0.4 / currentExercise.height);
+            const damHeight = currentExercise.height * scale;
+            const damWidth = 30;
+            const waterWidth = w * 0.5;
+            
+            // Posizioni - ACQUA A DESTRA, DIGA A SINISTRA
+            const damX = w * 0.35;  // Diga a sinistra invece di 0.6
+            const groundY = h - 30;
+            const waterSurface = groundY - damHeight;
+            
+            // Sfondo cielo
+            damCtx.fillStyle = 'rgba(135, 206, 235, 0.3)';
+            damCtx.fillRect(0, 0, w, waterSurface);
+            
+            // DIGA A SINISTRA (invece che a destra)
+            const damGradient = damCtx.createLinearGradient(damX, 0, damX + damWidth, 0);
+            damGradient.addColorStop(0, '#5a5a5a');
+            damGradient.addColorStop(0.5, '#7a7a7a');
+            damGradient.addColorStop(1, '#5a5a5a');
+            damCtx.fillStyle = damGradient;
+            damCtx.fillRect(damX, waterSurface, damWidth, damHeight);
+            
+            // Bordo diga
+            damCtx.strokeStyle = '#3a3a3a';
+            damCtx.lineWidth = 2;
+            damCtx.strokeRect(damX, waterSurface, damWidth, damHeight);
+            
+            // ACQUA A DESTRA DELLA DIGA (invece che a sinistra)
+            const waterGradient = damCtx.createLinearGradient(0, waterSurface, 0, groundY);
+            waterGradient.addColorStop(0, 'rgba(100, 180, 230, 0.4)');
+            waterGradient.addColorStop(1, 'rgba(50, 120, 180, 0.7)');
+            damCtx.fillStyle = waterGradient;
+            damCtx.fillRect(damX + damWidth, waterSurface, w - (damX + damWidth), damHeight);
+            
+            // Superficie acqua (ondulata) - A DESTRA
+            damCtx.strokeStyle = '#4a90e2';
+            damCtx.lineWidth = 2;
+            damCtx.beginPath();
+            for (let x = damX + damWidth; x < w; x += 5) {
+                const y = waterSurface + Math.sin((x - damX - damWidth) * 0.1) * 2;
+                if (x === damX + damWidth) damCtx.moveTo(x, y);
+                else damCtx.lineTo(x, y);
+            }
+            damCtx.stroke();
+            
+            // Terreno
+            damCtx.fillStyle = '#8b7355';
+            damCtx.fillRect(0, groundY, w, 30);
+            
+            // Scala graduata sulla diga (LATO SINISTRO)
+            damCtx.fillStyle = '#4a3020';
+            damCtx.font = 'bold 12px Courier Prime';
+            damCtx.textAlign = 'right';
+            damCtx.strokeStyle = '#3a3a3a';
+            damCtx.lineWidth = 2;
+            
+            for (let i = 0; i <= currentExercise.height; i++) {
+                const y = groundY - (i * scale);
+                damCtx.beginPath();
+                damCtx.moveTo(damX, y);
+                damCtx.lineTo(damX - 5, y);
+                damCtx.stroke();
+                
+                if (i % 2 === 0 || currentExercise.height < 6) {
+                    damCtx.fillText(`${i} m`, damX - 10, y + 4);
+                }
+            }
+            
+            // Parametri
+            damCtx.fillStyle = '#4a3020';
+            damCtx.font = 'bold 14px Courier Prime';
+            damCtx.textAlign = 'left';
+            damCtx.fillText(`Liquido: ${currentExercise.liquidName}`, 20, 25);
+            damCtx.fillText(`Densità: ${currentExercise.density} kg/m³`, 20, 45);
+            damCtx.fillText(`Altezza diga: ${currentExercise.height} m`, 20, 65);
+            damCtx.fillText(`Larghezza diga: ${currentExercise.width} m`, 20, 85);
+        }
+
+        // Disegna grafico pressione
+        function drawPressureGraph() {
+            const w = pressureCanvas.width;
+            const h = pressureCanvas.height;
+            
+            pressureCtx.clearRect(0, 0, w, h);
+            
+            const margin = 60;
+            const graphW = w - 2 * margin;
+            const graphH = h - 2 * margin;
+            
+            // Assi
+            pressureCtx.strokeStyle = '#654321';
+            pressureCtx.lineWidth = 3;
+            pressureCtx.beginPath();
+            pressureCtx.moveTo(margin, margin);
+            pressureCtx.lineTo(margin, margin + graphH);
+            pressureCtx.lineTo(margin + graphW, margin + graphH);
+            pressureCtx.stroke();
+            
+            // Etichette assi
+            pressureCtx.fillStyle = '#4a3020';
+            pressureCtx.font = 'bold 14px IM Fell English';
+            pressureCtx.textAlign = 'center';
+            pressureCtx.fillText('Pressione (Pa)', w / 2, h - 10);
+            
+            pressureCtx.save();
+            pressureCtx.translate(15, h / 2);
+            pressureCtx.rotate(-Math.PI / 2);
+            pressureCtx.fillText('Profondità (m)', 0, 0);
+            pressureCtx.restore();
+            
+            // Triangolo delle pressioni (marrone/rosso chiaro)
+            const triangleGradient = pressureCtx.createLinearGradient(margin, margin, margin + graphW, margin + graphH);
+            triangleGradient.addColorStop(0, 'rgba(205, 133, 63, 0.2)'); // marrone chiaro
+            triangleGradient.addColorStop(1, 'rgba(178, 34, 34, 0.4)'); // rosso scuro
+            
+            pressureCtx.fillStyle = triangleGradient;
+            pressureCtx.beginPath();
+            pressureCtx.moveTo(margin, margin); // Origine (P=0, h=0)
+            pressureCtx.lineTo(margin, margin + graphH); // Fondo (P=0, h=H)
+            pressureCtx.lineTo(margin + graphW, margin + graphH); // Fondo (P=Pmax, h=H)
+            pressureCtx.closePath();
+            pressureCtx.fill();
+            
+            // Bordo triangolo
+            pressureCtx.strokeStyle = '#8b4513';
+            pressureCtx.lineWidth = 3;
+            pressureCtx.stroke();
+            
+            // Frecce vettoriali che crescono con la profondità
+            const numArrows = 8;
+            for (let i = 1; i <= numArrows; i++) {
+                const ratio = i / numArrows;
+                const y = margin + graphH * ratio;
+                const arrowLength = graphW * ratio * 0.9; // cresce linearmente
+                const arrowStartX = margin + graphW * ratio; // parte dall'ipotenusa
+                
+                // Freccia orizzontale verso SINISTRA (verso la parete verticale)
+                pressureCtx.strokeStyle = '#b22222';
+                pressureCtx.lineWidth = 2;
+                pressureCtx.beginPath();
+                pressureCtx.moveTo(arrowStartX, y);
+                pressureCtx.lineTo(margin, y); // va verso il cateto verticale (sinistra)
+                pressureCtx.stroke();
+                
+                // Punta freccia (verso sinistra)
+                const headlen = 8;
+                pressureCtx.fillStyle = '#b22222';
+                pressureCtx.beginPath();
+                pressureCtx.moveTo(margin, y);
+                pressureCtx.lineTo(margin + headlen, y - headlen/2);
+                pressureCtx.lineTo(margin + headlen, y + headlen/2);
+                pressureCtx.closePath();
+                pressureCtx.fill();
+            }
+            
+            // Valori sui vertici (solo h, non P_max e Area)
+            pressureCtx.fillStyle = '#4a3020';
+            pressureCtx.font = 'bold 12px Courier Prime';
+            
+            // P=0, h=0
+            pressureCtx.textAlign = 'right';
+            pressureCtx.fillText('P = 0', margin - 10, margin + 5);
+            pressureCtx.fillText('h = 0', margin - 10, margin + 20);
+            
+            // h=H (solo altezza, non P)
+            pressureCtx.textAlign = 'right';
+            pressureCtx.fillText(`h = ${currentExercise.height} m`, margin - 10, margin + graphH + 5);
+            
+            // P=? (punto interrogativo invece del valore)
+            pressureCtx.textAlign = 'left';
+            pressureCtx.fillText('P = ?', margin + graphW + 10, margin + graphH + 5);
+            
+            // Etichetta "Area = ?" al centro
+            pressureCtx.fillStyle = '#8b4513';
+            pressureCtx.font = 'bold 14px Courier Prime';
+            pressureCtx.textAlign = 'center';
+            pressureCtx.fillText('Area = ?', w / 2, margin + graphH / 2);
+        }
+
+        // Aggiorna interfaccia
+        function updateInterface() {
+            const apprenticeQ = document.getElementById('apprenticeQuestions');
+            const workerQ = document.getElementById('workerQuestions');
+            const masterQ = document.getElementById('masterQuestions');
+            
+            apprenticeQ.style.display = 'none';
+            workerQ.style.display = 'none';
+            masterQ.style.display = 'none';
+            
+            if (currentMode === 'apprendista') {
+                apprenticeQ.style.display = 'block';
+            } else if (currentMode === 'operaio') {
+                workerQ.style.display = 'block';
+            } else {
+                masterQ.style.display = 'block';
+            }
+        }
+
+        // Verifica risposta
+        function verifyAnswer() {
+            const messageDiv = document.getElementById('message');
+            const tolerance = 0.02; // 2% tolleranza
+            
+            if (currentMode === 'apprendista') {
+                // Verifica tutte e tre le risposte
+                const pMaxInput = parseFloat(document.getElementById('pMaxApprendista').value);
+                const areaInput = parseFloat(document.getElementById('areaApprendista').value);
+                const forceInput = parseFloat(document.getElementById('forceApprendista').value);
+                
+                if (!pMaxInput || !areaInput || !forceInput) {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = '⚠️ Compila tutti i campi!';
+                    messageDiv.style.display = 'block';
+                    return;
+                }
+                
+                const pMaxCorrect = Math.abs(pMaxInput - currentExercise.pMax) <= currentExercise.pMax * tolerance;
+                const areaCorrect = Math.abs(areaInput - currentExercise.triangleArea) <= currentExercise.triangleArea * tolerance;
+                const forceCorrect = Math.abs(forceInput - currentExercise.totalForce) <= currentExercise.totalForce * tolerance;
+                
+                if (pMaxCorrect && areaCorrect && forceCorrect) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `🎉 Perfetto! P_max = ${currentExercise.pMax} Pa, Area = ${currentExercise.triangleArea} Pa·m, Forza = ${currentExercise.totalForce} N`;
+                    messageDiv.style.display = 'block';
+                } else {
+                    messageDiv.className = 'message error';
+                    let errors = [];
+                    if (!pMaxCorrect) errors.push('pressione massima');
+                    if (!areaCorrect) errors.push('area del triangolo');
+                    if (!forceCorrect) errors.push('forza totale');
+                    messageDiv.textContent = `✗ Errore nel calcolo di: ${errors.join(', ')}. Riprova!`;
+                    messageDiv.style.display = 'block';
+                }
+                
+            } else if (currentMode === 'operaio') {
+                // Verifica tutte e tre le risposte
+                const pMaxInput = parseFloat(document.getElementById('pMaxOperaio').value);
+                const areaInput = parseFloat(document.getElementById('areaOperaio').value);
+                const forceInput = parseFloat(document.getElementById('forceOperaio').value);
+                
+                if (!pMaxInput || !areaInput || !forceInput) {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = '⚠️ Compila tutti i campi!';
+                    messageDiv.style.display = 'block';
+                    return;
+                }
+                
+                const pMaxCorrect = Math.abs(pMaxInput - currentExercise.pMax) <= currentExercise.pMax * tolerance;
+                const areaCorrect = Math.abs(areaInput - currentExercise.triangleArea) <= currentExercise.triangleArea * tolerance;
+                const forceCorrect = Math.abs(forceInput - currentExercise.totalForce) <= currentExercise.totalForce * tolerance;
+                
+                if (pMaxCorrect && areaCorrect && forceCorrect) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `🎉 Eccellente! Tutti i calcoli sono corretti. Forza totale = ${currentExercise.totalForce} N`;
+                    messageDiv.style.display = 'block';
+                } else {
+                    messageDiv.className = 'message error';
+                    let errors = [];
+                    if (!pMaxCorrect) errors.push('P_max');
+                    if (!areaCorrect) errors.push('Area');
+                    if (!forceCorrect) errors.push('Forza');
+                    messageDiv.textContent = `✗ Errore in: ${errors.join(', ')}. Controlla i calcoli!`;
+                    messageDiv.style.display = 'block';
+                }
+                
+            } else { // maestro
+                const forceInput = parseFloat(document.getElementById('forceMaestro').value);
+                
+                if (!forceInput) {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = '⚠️ Inserisci il valore della forza!';
+                    messageDiv.style.display = 'block';
+                    return;
+                }
+                
+                const forceCorrect = Math.abs(forceInput - currentExercise.totalForce) <= currentExercise.totalForce * tolerance;
+                
+                if (forceCorrect) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `🎉 Corretto! La forza totale sulla diga è ${currentExercise.totalForce} N`;
+                    messageDiv.style.display = 'block';
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = `✗ Non corretto. Ricorda: F = (ρ × g × h²) / 2 × Larghezza. Riprova!`;
+                    messageDiv.style.display = 'block';
+                }
+            }
+        }
+
+        // Toggle modalità
+        document.getElementById('maestroMode').addEventListener('click', function() {
+            currentMode = 'maestro';
+            document.getElementById('maestroMode').classList.add('active');
+            document.getElementById('operaioMode').classList.remove('active');
+            document.getElementById('apprendistaMode').classList.remove('active');
+            updateInterface();
+            generateExercise();
+        });
+
+        document.getElementById('operaioMode').addEventListener('click', function() {
+            currentMode = 'operaio';
+            document.getElementById('operaioMode').classList.add('active');
+            document.getElementById('maestroMode').classList.remove('active');
+            document.getElementById('apprendistaMode').classList.remove('active');
+            updateInterface();
+            generateExercise();
+        });
+
+        document.getElementById('apprendistaMode').addEventListener('click', function() {
+            currentMode = 'apprendista';
+            document.getElementById('apprendistaMode').classList.add('active');
+            document.getElementById('maestroMode').classList.remove('active');
+            document.getElementById('operaioMode').classList.remove('active');
+            updateInterface();
+            generateExercise();
+        });
+
+        // Pulsanti
+        document.getElementById('verifyBtn').addEventListener('click', verifyAnswer);
+        document.getElementById('newExerciseBtn').addEventListener('click', generateExercise);
+
+        // Inizializza
+        updateInterface();
+        generateExercise();
+    </script>
+</body>
+</html>
